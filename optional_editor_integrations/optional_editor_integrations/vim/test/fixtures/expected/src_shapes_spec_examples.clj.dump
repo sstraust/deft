@@ -1,0 +1,7 @@
+field 10:5-12
+field 10:41-48
+field 22:27-33
+fields 9 2 [symbol1 symbol2 symbol3]
+missing 17 2 (required-method1 [arg1 arg2] ..)
+missing 17 2 (required-method2 [some-other-arg] ..)
+missing 22 2 (required-method1 [arg1 arg2] ..)

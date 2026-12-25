@@ -1,0 +1,131 @@
+{
+  "name": "deft-hints",
+  "displayName": "deft hints",
+  "description": "Field highlighting and inline hints for the deft Clojure library",
+  "version": "0.1.0",
+  "publisher": "sstraust",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sstraust/deft"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "clojure",
+    "clojurescript",
+    "deft"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:clojure"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "deft.refresh",
+        "title": "deft: Refresh hints"
+      }
+    ],
+    "configuration": {
+      "title": "deft",
+      "properties": {
+        "deft.highlightFields": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight the fields of a deft type where deft binds them: in the body of a defnt, of a witht, and of a method in a deft."
+        },
+        "deft.showFields": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the fields of the type below the first line of a defnt."
+        },
+        "deft.showConstructorArgs": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the arguments of a deft constructor while the cursor is inside a (>Type ...) call."
+        },
+        "deft.showMissingMethods": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show, in a deft, the methods of each protocol that are not implemented yet."
+        },
+        "deft.hintPlacement": {
+          "type": "string",
+          "enum": [
+            "below",
+            "inline"
+          ],
+          "enumDescriptions": [
+            "On a line of their own below the code, as a CodeLens (needs editor.codeLens).",
+            "At the end of the line of code, in colour."
+          ],
+          "default": "below",
+          "description": "Where the hints are shown."
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "deft.fieldForeground",
+        "description": "A field of a deft type, used where deft binds it.",
+        "defaults": {
+          "dark": "#FF8C00",
+          "light": "#CD6600",
+          "highContrast": "#FF8C00",
+          "highContrastLight": "#A04F00"
+        }
+      },
+      {
+        "id": "deft.fieldsHintForeground",
+        "description": "The list of fields shown at a defnt (inline placement).",
+        "defaults": {
+          "dark": "#FF8C00",
+          "light": "#CD6600",
+          "highContrast": "#FF8C00",
+          "highContrastLight": "#A04F00"
+        }
+      },
+      {
+        "id": "deft.constructorHintForeground",
+        "description": "The constructor arguments shown at a (>Type ...) call (inline placement).",
+        "defaults": {
+          "dark": "editorCodeLens.foreground",
+          "light": "editorCodeLens.foreground",
+          "highContrast": "editorCodeLens.foreground",
+          "highContrastLight": "editorCodeLens.foreground"
+        }
+      },
+      {
+        "id": "deft.missingMethodForeground",
+        "description": "The protocol methods a deft does not implement yet (inline placement).",
+        "defaults": {
+          "dark": "#D787D7",
+          "light": "#AF00D7",
+          "highContrast": "#D787D7",
+          "highContrastLight": "#8700AF"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/analyzer.test.js",
+    "test:oracle": "sh test/oracle.sh",
+    "test:vscode": "node test/integration/run.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.2.1"
+  }
+}

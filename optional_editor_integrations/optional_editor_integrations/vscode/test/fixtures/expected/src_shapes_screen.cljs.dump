@@ -1,0 +1,8 @@
+field 9:5-10
+field 9:11-17
+field 9:18-29
+field 13:7-12
+field 19:2-10
+fields 8 2 [width height pixel-ratio]
+fields 12 2 [:shapes.geo/pos label]
+fields 18 2 [diameter]

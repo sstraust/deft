@@ -1,0 +1,31 @@
+# FILE<TAB>TEXT<TAB>EXPECTED: with the cursor right after the first TEXT in FILE,
+# the constructor hint is EXPECTED ("ctor LINE COL ARGUMENTS") or there is none.
+src/shapes/core.clj	(def unit (>Circle	ctor 122 11 :radius ::geo/pos :colour (optional) :border (optional)
+src/shapes/core.clj	(def unit (>Circle :radius 1.0 	ctor 122 11 :radius ::geo/pos :colour (optional) :border (optional)
+src/shapes/core.clj	(def unit (>Circle :radius 1.0 ::geo/pos (>Point :x	ctor 122 42 :x :y
+src/shapes/core.clj	(def unit (>Circle :radius 1.0 ::geo/pos (>Point :x 0.0 :y 0.0	ctor 122 42 :x :y
+src/shapes/core.clj	(def unit (>Circle :radius 1.0 ::geo/pos (>Point :x 0.0 :y 0.0)	ctor 122 11 :radius ::geo/pos :colour (optional) :border (optional)
+src/shapes/core.clj	(def unit (>Circle :radius 1.0 ::geo/pos (>Point :x 0.0 :y 0.0))	none
+src/shapes/core.clj	(def unit (	ctor 122 11 :radius ::geo/pos :colour (optional) :border (optional)
+src/shapes/core.clj	(def unit 	none
+src/shapes/core.clj	(def origin (geo/>Point :x 0.0	ctor 123 13 :x :y
+src/shapes/core.clj	                        :y 0	ctor 123 13 :x :y
+src/shapes/core.clj	(def ghost (>Ghost	ctor 126 12 (no arguments)
+src/shapes/core.clj	(def other [(> 1	none
+src/shapes/core.clj	(def other [(> 1 0) (>= 1	none
+src/shapes/core.clj	(>Hexagon :a	none
+src/shapes/core.clj	  (scale [this factor] (>Square :side	ctor 36 24 :side
+src/shapes/core.clj	  (scale [this factor] (>Square :side (* side	ctor 36 24 :side
+test/shapes/core_test.clj	(box-size (>Box :width	ctor 16 24 :width :depth
+test/shapes/core_test.clj	(is (some? (>Circle :radius 2.0 	ctor 28 14 :radius :shapes.geo/pos :colour (optional) :border (optional)
+test/shapes/core_test.clj	(g/>Point :x 1.0	ctor 28 43 :x :y
+src/shapes/unicode.cljc	(def größe (>Größe :breite 1	ctor 12 12 :breite :höhe :λ
+src/shapes/app.cljs	(def layer (>Layer :shapes [	ctor 15 12 :shapes :visible?
+src/shapes/app.cljs	[(core/>Circle :radius	ctor 15 29 :radius :shapes.geo/pos :colour (optional) :border (optional)
+src/shapes/typing.clj	(def p (>Pile :items [1	ctor 21 8 :items :limit (optional)
+src/shapes/typing.clj	(def p (>Pile :items [1 2]	ctor 21 8 :items :limit (optional)
+src/shapes/typing.clj	(def p 	none
+src/shapes/spec_examples.clj	(>MyType	ctor 24 1 :symbol1 :symbol2 :symbol3 (optional)
+src/shapes/spec_examples.clj	(>MyType 	ctor 24 1 :symbol1 :symbol2 :symbol3 (optional)
+src/shapes/edge_cases.clj	(def screen (>Screen	ctor 71 13 :width :height :dpi
+src/shapes/edge_cases.clj	(def screen (>Screen :width 1920 :height 1080 :dpi 96)	none

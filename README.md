@@ -364,6 +364,9 @@ and then do
 
 note that this is more agressive enforcement than what most people use, but I enjoy the stability.
 
+#### Optional Editor Integrations
+The folder `optional_editor_integrations` contains additional tools for viewing deft types in your editor. These are low quality, ai-generated, and separate from the main repository. I have not reviewed them and cannot account for their accuracy or quality, so use them at your own risk. I've included them because I've found it useful to have extra visual queues in emacs, but I have not personally used or tested the ones for the other editors. You are welcome to regenerate the code using your AI model of choice. Each one should also have an ai-generated readme explaining how they work.
+
 
 
 

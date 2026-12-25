@@ -1,0 +1,44 @@
+field 34:18-22
+field 34:23-27
+field 35:25-29
+field 36:41-45
+field 38:31-35
+field 43:18-23
+field 43:24-30
+field 49:36-40
+field 64:25-30
+field 71:13-19
+field 71:20-26
+field 78:20-26
+field 78:33-39
+field 78:55-61
+field 82:10-16
+field 85:27-33
+field 91:3-9
+field 91:10-16
+field 91:17-23
+field 96:4-10
+field 98:39-45
+field 99:12-18
+field 100:8-14
+field 101:12-18
+field 101:56-62
+field 102:54-60
+field 104:8-14
+field 105:43-49
+field 108:7-13
+field 113:7-13
+field 113:14-15
+missing 43 2 (perimeter [this] ..)
+missing 43 2 (scale [this factor] ..)
+missing 44 2 (label [this] ..)
+missing 49 2 (draw/erase [this] ..)
+missing 66 2 (perimeter [this] ..)
+missing 66 2 (scale [this factor] ..)
+missing 66 2 (draw/draw [this] ..)
+missing 66 2 (draw/erase [this] ..)
+missing 66 2 (geo/reset [this] ..)
+fields 70 2 [radius ::geo/pos colour border]
+fields 76 2 [radius ::geo/pos colour border]
+fields 80 2 [radius ::geo/pos colour border]
+fields 93 2 [radius ::geo/pos colour border]

@@ -1,0 +1,37 @@
+   (ns shapes.typing
+     (:require [deft.core :refer [deft defp defnt]]
+               [shapes.core :as core]
+               [shapes.geo :as geo]))
+
+   ;; Every form below is unfinished, as it is while being typed.
+
+   (defp Stack
+     (push [this item])
+     (pop-item [this])
+     (size [this]))
+
+   (deft Pile [items
+               :optional limit - :int]
+     Stack
+     (push [this item] (update this ::items conj item «limit»)
+ M   (pop-item [this] ..)
+ M   (size [this] ..)
+
+   (defnt peek-item [pile] Pile
+ F   [items limit]
+     (last «items»
+
+   (def p (>Pile :items [1 2]
+
+   (defnt half [c] core/Circ
+
+   (defnt area [c] core/Circle
+ F   [radius :shapes.geo/pos colour border]
+
+   (deft Heap [items] Stack (size [this] (count «items»)) core/Named
+ M                    (push [this item] ..)
+ M                    (pop-item [this] ..)
+ M                                                      (label [this] ..)
+
+   (deft Queue [items - [:vector :any] :optional
+
