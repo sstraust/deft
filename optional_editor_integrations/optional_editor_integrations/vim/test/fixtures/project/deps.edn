@@ -1,0 +1,4 @@
+{:paths ["src"]
+ ;; the deft the fixtures were checked against: master of 2026-12-24 (0.2.1)
+ :deps {io.github.sstraust/deft {:git/sha "d29ddc91a08fbf62fb6df68d8c9f7205edef4ac9"}}
+ :aliases {:test {:extra-paths ["test"]}}}

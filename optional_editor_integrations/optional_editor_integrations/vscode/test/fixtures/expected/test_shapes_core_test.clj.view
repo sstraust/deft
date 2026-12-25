@@ -1,0 +1,35 @@
+   (ns shapes.core-test
+     (:require [clojure.test :refer :all]
+               [deft.core :refer :all]
+               [shapes.core :refer :all]
+               [shapes.geo :as g]))
+
+   (deftest redefinition
+     (testing "the first definition"
+       (deft Box [width])
+       (defnt box-size [b] Box
+ F       [width]
+         [«width» depth]))
+     (testing "the second definition"
+       (deft Box [width depth])
+       (defnt box-size [b] Box
+ F       [width depth]
+         (* «width» «depth»))
+       (is (= 6 (box-size (>Box :width 2 :depth 3))))))
+
+   (deftest from-other-namespaces
+     (defnt r2 [c] Circle
+ F     [radius :shapes.geo/pos colour border]
+       (* «radius» «radius»))
+     (defnt n [p] g/Point
+ F     [x y]
+       (+ «x» «y»))
+     (deft Token []
+       Named)
+ M     (label [this] ..)
+     (deft Marker [::g/pos - g/Point]
+       g/Movable
+       (move [this dx dy] this))
+ M     (reset [this] ..)
+     (is (some? (>Circle :radius 2.0 ::g/pos (g/>Point :x 1.0 :y 1.0)))))
+

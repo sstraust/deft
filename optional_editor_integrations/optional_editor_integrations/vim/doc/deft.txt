@@ -1,0 +1,136 @@
+*deft.txt*	Field highlighting and hints for the deft Clojure library
+
+Editor support for deft (https://github.com/sstraust/deft), which defines
+types as maps with `deft`, protocols with `defp`, and binds the fields of a
+type in the body of a `defnt` or `witht`.
+
+Needs Vim 9.1 or later with |+textprop| and |+timers|, or Neovim 0.10 or
+later.  In an older one the plugin does nothing.
+
+==============================================================================
+WHAT IT SHOWS						*deft*
+
+The plugin turns itself on for buffers of filetype clojure.  It never
+changes the text of a buffer: the lines it adds are virtual text.
+
+Fields ~
+Uses of a field are highlighted with |hl-DeftField| (dark orange) wherever
+deft binds the field: in the body of a `defnt`, of a `witht`, and of a
+method in a `deft`.  A use that a local shadows is left alone. >
+
+	(defnt foo [x y] MyType
+	  (+ symbol1 x (let [symbol1 y] symbol1) symbol2))
+<
+The first symbol1 and symbol2 are highlighted; the two in the let are not.
+
+Fields of a defnt ~
+Under the line with the type of a `defnt`, a line lists its fields: >
+
+	(defnt foo [x y] MyType
+	  [symbol1 symbol2 symbol3]
+<
+Constructor arguments ~
+While the cursor is in a constructor call, a line under it lists the
+arguments: >
+
+	(>MyType :symbol1 1
+	 :symbol1 :symbol2 :symbol3 (optional)
+<
+In Insert mode the cursor is between two characters.  In Normal mode it is
+on a character, which counts as inside the form it belongs to: on either
+parenthesis of the call the line shows.  There is none while text is
+selected.
+
+Missing methods ~
+In a `deft`, under each protocol, one line for every method of the
+protocol that is not implemented yet: >
+
+	(deft MyImpl [field1 field2]
+	  MyProtocol
+	  (required-method1 [arg1 arg2] ..)
+	  (required-method2 [some-other-arg] ..)
+<
+Methods that the protocol gets from :extends and :external-methods are
+listed too; those in :allows-external are not.
+
+==============================================================================
+OPTIONS							*deft-options*
+
+Each of these is 1 or 0, and 1 when it is not set.  A |b:| variable of the
+same name overrides the |g:| variable for one buffer.  A change shows at
+the next cursor move, or at once with |:DeftRefresh|.
+
+						*g:deft_highlight_fields*
+g:deft_highlight_fields		highlight the fields where deft binds them
+
+						*g:deft_show_fields*
+g:deft_show_fields		list the fields under a `defnt`
+
+						*g:deft_show_constructor_args*
+g:deft_show_constructor_args	list the arguments in a constructor call
+
+						*g:deft_show_missing_methods*
+g:deft_show_missing_methods	list the protocol methods a `deft` lacks
+
+						*g:deft_delay*
+g:deft_delay			milliseconds before the display follows an edit
+				or a move (default 50).  After an edit it is at
+				least twice as long as the last analysis of the
+				buffer took.
+
+						*g:deft_max_lines*
+g:deft_max_lines		buffers with more lines are left alone (default
+				5000; 0 for no limit)
+
+==============================================================================
+COMMANDS						*deft-commands*
+
+							*:DeftRefresh*
+:DeftRefresh		Read the options and the other files of the project
+			again, and redraw.  Done by itself when a buffer is
+			written; use it after a file changed in some other
+			way.
+
+							*:DeftDisable*
+:DeftDisable		Turn the display off for the current buffer.
+
+							*:DeftEnable*
+:DeftEnable		Turn it on again.
+
+==============================================================================
+HIGHLIGHT GROUPS					*deft-highlight*
+
+							*hl-DeftField*
+DeftField		a use of a field (dark orange)
+							*hl-DeftFieldsHint*
+DeftFieldsHint		the fields listed under a `defnt`
+							*hl-DeftConstructorHint*
+DeftConstructorHint	the arguments of a constructor (links to Comment)
+							*hl-DeftMissingMethod*
+DeftMissingMethod	a protocol method that is not implemented yet
+
+They are defined with `:highlight default`, so yours win: >
+
+	highlight DeftField ctermfg=214 guifg=#ffaf00
+<
+==============================================================================
+LIMITS							*deft-limits*
+
+Everything comes from reading the source, without a REPL.
+
+A type or protocol of another namespace is found through the ns form
+(:as, :as-alias, :refer, :refer :all, :use, :only) and read from the file
+on disk as it was last saved.  The file is looked for under the source
+directory of the buffer's file, then in the directories up to three levels
+below each project root above it (a directory with deps.edn, project.clj,
+shadow-cljs.edn, bb.edn, build.boot or .git).  What is only in a
+dependency's jar, or defined by another macro, is not found, and nothing
+is shown for it.
+
+Shadowing knows let, loop, fn, letfn, for, doseq, if-let, when-let, as->,
+catch and their relatives, with destructuring.  A local that some other
+macro binds does not count.
+
+Text nested several hundred levels deep is not analysed.
+
+ vim:tw=78:ts=8:noet:ft=help:norl:

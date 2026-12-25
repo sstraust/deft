@@ -1,0 +1,6 @@
+field 10:8-16
+field 10:24-30
+field 13:7-13
+missing 7 2 (label [this] ..)
+fields 9 2 [shapes visible?]
+fields 12 2 [radius :shapes.geo/pos colour border]

@@ -1,0 +1,19 @@
+   (ns shapes.app
+     (:require [shapes.geo :as geo]
+               [shapes.core :as core :refer [Circle]])
+     (:require-macros [deft.core :refer [deft defnt witht defp]]))
+
+   (deft Layer [shapes visible?]
+     core/Named)
+ M   (label [this] ..)
+
+   (defnt top [layer] Layer
+ F   [shapes visible?]
+     (when «visible?» (first «shapes»)))
+
+   (defnt ring [c] Circle
+ F   [radius :shapes.geo/pos colour border]
+     (* 2 «radius»))
+
+   (def layer (>Layer :shapes [(core/>Circle :radius 1.0)] :visible? true))
+
