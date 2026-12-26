@@ -240,7 +240,28 @@
              (pr input#))))))
 
 
+(defn is-namespaced-key? [field]
+  (and (keyword? field)
+       (namespace field)
+       (not (= (namespace field) (name (str *ns*))))))
 
+(defn parse-field-keyword [field]
+  (cond
+    (is-namespaced-key? field)
+    field
+    
+    
+    (symbol? field)
+    (keyword (str *ns*) (str field))
+    
+    (and (keyword? field)
+         (namespace field)
+         (= (namespace field) (name (str *ns*))))
+    (throw (Exception. "cannot use keyword field with same namespace as current. use symbol instead."))
+    
+    :else
+    (throw (Exception. "keyword fields must be namespaced. we may relax this restriction in the future."))))
+  
 
 (defmacro deft [class-name inp-fields-list & record-implementations]
   (let [type-name (keyword (name (str *ns*)) (name class-name))
@@ -250,10 +271,7 @@
         tagged-args (set (take-while #(contains? #{:record-like} %) record-implementations))
         keywords-args (take-while (comp keyword? first) (partition 2 (drop (count tagged-args) record-implementations)))
         opts (into {} (into [] (map #(apply vector %) keywords-args)))
-        record-implementations (drop (+ (count tagged-args) (* 2 (count keywords-args))) record-implementations)
-        is-namespaced-key? (fn [field] (and (keyword? field)
-                                         (namespace field)
-                                         (not (= (namespace field) (name (str *ns*))))))]
+        record-implementations (drop (+ (count tagged-args) (* 2 (count keywords-args))) record-implementations)]
     (dosync
      (alter deft-fields-map
             assoc
@@ -272,36 +290,29 @@
                              ;; which is bad because you want optional keys to
                              ;; still do validation on type if they are supplied
                              ]
-                         (let [field-keyword (cond
-                                               (is-namespaced-key? field)
-                                               field
-                                               
-                                              
-                                               (symbol? field)
-                                               (keyword (str *ns*) (str field))
-                                              
-                                              (and (keyword? field)
-                                                   (namespace field)
-                                                   (= (namespace field) (name (str *ns*))))
-                                              (throw (Exception. "cannot use keyword field with same namespace as current. use symbol instead."))
-                                              
-                                              :else
-                                              (throw (Exception. "keyword fields must be namespaced. we may relax this restriction in the future.")))]
+                         (let [field-keyword (parse-field-keyword field)]
                            (if (contains? keyword-args :optional)
                              [field-keyword {:optional true} type]
                              [field-keyword type])
                            ))
                            (when (not (contains? tagged-args :record-like))
                              [[:type [:= type-name]]])))))
-       
-       (defn ~(symbol (str ">" (name class-name))) [& {:as ~'args-list}]
+
+
+       ~(let [non-optional-keys (for [[field type keyword-args] fields-to-types
+                                      :when (not (contains? keyword-args :optional))]
+                                  (parse-field-keyword field))]
+
+       `(defn ~(symbol (str ">" (name class-name))) [& {:as ~'args-list}]
          ~(if (contains? tagged-args :record-like)
             `(->TypeMap
               (prefix-keys ~(str *ns*) ~'args-list)
               {:type ~type-name
-               :required-keys (set (keys (prefix-keys ~(str *ns*) ~'args-list)))})
+               :required-keys ~(set non-optional-keys)
+
+               })
             `(assoc (prefix-keys ~(str *ns*) ~'args-list)
-                    :type ~type-name)))
+                    :type ~type-name))))
      
        (define-proto-implementations ~class-name ~type-name ~(into [] (for [[field type] fields-to-types]
                                 (if (is-namespaced-key? field)
