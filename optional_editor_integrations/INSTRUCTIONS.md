@@ -102,4 +102,5 @@ In addition, for all of these features you should:
 - Carefully think through potential issues and edge cases.
 - Read the documentation for the deft library, as well as the relevant code, to make sure they are designed correctly.
 - Add relevant toggles and settings to turn each feature on and off. Try to keep setting names reasonably consistent between runs when it is feasible to do so.
-- It is OK if this evaluation takes a long time. We are more concerned with correctness than speed.
+- It is OK if it takes you a long time to generate these tools. We care more about accuracy than AI token usage. WE DO CARE A LOT about performance of these tools AFTER they are generated. In particular they should be performant, and run reasonably quickly in your editor.
+- In addition, these tools should be USEFUL, but not overly disruptive to the editing experience. When possible, use colors that will blend nicely with the user's existing themes, and try not to be too flashy or disrupting. It's ok to use the messages bar in emacs when appropriate, for example for the >TypeConstructor args lists.
