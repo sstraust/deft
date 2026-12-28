@@ -840,3 +840,13 @@
            
            
     
+(deftest test-recordlike-dissoc
+  (testing "test that I can dissociate fields from a recordlike"
+    (deft Circle46_1 [height - :double
+                      :optional color]
+      :record-like)
+    (is (= (type (dissoc (>Circle46_1 :height 1
+                                      :color "red")
+                         ::color))
+           (type (>Circle46_1 :height 1))))))
+           
